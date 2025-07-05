@@ -10,12 +10,6 @@ const Blog = () => {
       description: 'A comprehensive Islamic application providing prayer times, adhan notifications, and mosque-related services. Built with Express.js and MongoDB, featuring user authentication, file uploads, and email notifications.',
       date: 'April 2024',
       technologies: ['NodeJs', 'MongoDB', 'Express']
-    },
-    {
-      title: 'Google Script (Naqqas)',
-      description: 'A Node.js API that integrates with Google Sheets and Google Drive to manage medication data and orders.',
-      date: 'April 2024',
-      technologies: ['JavaScript']
     }
   ];
 
