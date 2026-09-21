@@ -11,7 +11,7 @@ const skills = [
   },
   {
     category: 'Programming Languages',
-    items: ['JavaScript', 'TypeScript', 'C', 'C++'],
+    items: ['JavaScript', 'TypeScript', 'C', 'C++', 'Python'],
   },
   {
     category: 'Core Competencies',

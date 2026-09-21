@@ -340,9 +340,9 @@ const About = () => {
           <Grid container spacing={3}>
             {[
               { title: 'Languages', items: ['JavaScript', 'TypeScript', 'C', 'C++'] },
-              { title: 'Backend', items: ['Node.js', 'Express.js', 'NestJS'] },
-              { title: 'Databases', items: ['MongoDB', 'SQL'] },
-              { title: 'Tools & Platforms', items: ['Git', 'GitHub', 'Postman', 'Cloudinary'] },
+              { title: 'Backend', items: ['Node.js', 'Express.js', 'NestJS',] },
+              { title: 'Databases', items: ['MongoDB', 'SQL', 'PostgreSQL'] },
+              { title: 'Tools & Platforms', items: ['Git', 'GitHub', 'Postman', 'Cloudinary', 'Docker'] },
             ].map((category, index) => (
               <Grid item xs={12} sm={6} md={3} key={index}>
                 <Paper

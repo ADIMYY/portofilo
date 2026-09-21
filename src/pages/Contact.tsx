@@ -26,8 +26,8 @@ const Contact = () => {
     {
       icon: <WhatsAppIcon sx={{ fontSize: 40 }} />,
       title: 'WhatsApp',
-      value: '+20 (109) 985-8459',
-      link: 'https://wa.me/201099858459',
+      value: '+20 (103) 830-7627',
+      link: 'https://wa.me/201038307627',
       description: 'Quick message via WhatsApp',
     },
     {
@@ -210,7 +210,7 @@ const Contact = () => {
               Send Email
             </Button>
             <Button
-              href="https://wa.me/201099858459"
+              href="https://wa.me/201038307627"
               target="_blank"
               rel="noopener noreferrer"
               variant="outlined"
@@ -289,7 +289,7 @@ const Contact = () => {
               <LinkedInIcon sx={{ fontSize: 32 }} />
             </IconButton>
             <IconButton
-              href="https://wa.me/201099858459"
+              href="https://wa.me/201038307627"
               target="_blank"
               rel="noopener noreferrer"
               sx={{
