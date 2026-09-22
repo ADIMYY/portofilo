@@ -1,19 +1,13 @@
-import { Container, Typography, Box, Paper, Grid, IconButton, Stack, Divider, TextField, Button } from '@mui/material';
+import { Container, Typography, Box, Paper, Grid, IconButton, Stack, Divider, Button } from '@mui/material';
 import { motion } from 'framer-motion';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import EmailIcon from '@mui/icons-material/Email';
-import { useState } from 'react';
 import usePageTitle from '../hooks/usePageTitle';
 
 const Contact = () => {
   usePageTitle('Contact');
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
 
   const contactMethods = [
     {

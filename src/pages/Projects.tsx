@@ -1,7 +1,6 @@
 import { Container, Typography, Grid, Card, CardContent, CardActions, Button, Box, Chip, Stack, Paper } from '@mui/material';
 import { motion } from 'framer-motion';
 import GitHubIcon from '@mui/icons-material/GitHub';
-import LaunchIcon from '@mui/icons-material/Launch';
 import usePageTitle from '../hooks/usePageTitle';
 
 const projects = [
@@ -64,7 +63,6 @@ const projects = [
   },
 ];
 
-const categories = ['All', 'Featured', 'Full-Stack', 'Backend', 'Automation'];
 
 const Projects = () => {
   usePageTitle('Projects');
@@ -124,7 +122,7 @@ const Projects = () => {
         </Box>
 
         {/* Featured Project - Highlighted */}
-        {projects.filter(p => p.featured).map((project, index) => (
+        {projects.filter(p => p.featured).map((project) => (
           <Grid container spacing={4} sx={{ mb: 12 }} key={project.title}>
             <Grid item xs={12} component={motion.div} variants={itemVariants}>
               <Paper
@@ -249,7 +247,7 @@ const Projects = () => {
           whileInView="visible"
           viewport={{ once: true }}
         >
-          {projects.filter(p => !p.featured).map((project, index) => (
+          {projects.filter(p => !p.featured).map((project) => (
             <Grid item xs={12} md={6} key={project.title} component={motion.div} variants={itemVariants}>
               <Card
                 sx={{

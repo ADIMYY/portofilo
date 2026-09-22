@@ -1,6 +1,6 @@
 import { Container, Typography, Box, Paper, Button, Grid, Stack, Divider, Chip } from '@mui/material';
 import { motion } from 'framer-motion';
-import { GitHub as GitHubIcon, LinkedIn as LinkedInIcon, Email as EmailIcon } from '@mui/icons-material';
+import { GitHub as GitHubIcon } from '@mui/icons-material';
 import usePageTitle from '../hooks/usePageTitle';
 import { Link as RouterLink } from 'react-router-dom';
 
