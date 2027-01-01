@@ -6,6 +6,8 @@
   --line: #ddd8cc;
   --accent: #a3411b;
   --green: #2f7d4f;
+  --panel: #f1ede4;
+  --diagram-line: #a89f8b;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
@@ -19,6 +21,8 @@
     --line: #2b2926;
     --accent: #e2764b;
     --green: #5cc28a;
+    --panel: #171614;
+    --diagram-line: #56504a;
   }
 }
 
@@ -45,7 +49,7 @@ body {
 
 .wrap {
   width: 100%;
-  max-width: 70rem;
+  max-width: 74rem;
   margin-inline: auto;
   padding-inline: 1.375rem;
 }
@@ -90,10 +94,10 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .header-links a:hover { color: var(--accent); }
 
 /* hero */
-.hero { padding-block: 3.5rem 4rem; }
+.hero { padding-block: 2.25rem 2.5rem; }
 
 @media (min-width: 64rem) {
-  .hero { padding-block: 6rem 7rem; }
+  .hero { padding-block: 4.5rem 5rem; }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 4.5rem; align-items: end; }
 }
 
@@ -128,7 +132,28 @@ h1 {
 .cv-link:hover { color: var(--accent); }
 .cv-meta { font-family: var(--mono); font-size: .6875rem; letter-spacing: .06em; color: var(--muted); }
 
-.facts { margin: 2.5rem 0 0; border-top: 1px solid var(--line); }
+.hero-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem 1.1rem;
+  margin: 1.5rem 0 0;
+  font-family: var(--mono);
+  font-size: .75rem;
+  letter-spacing: .01em;
+  color: var(--muted);
+}
+.hero-status { display: none; color: var(--green); }
+.hero-jump { color: var(--ink); text-decoration-color: var(--accent); }
+.hero-jump:hover { color: var(--accent); }
+
+/* phones drop the facts panel: education is in the lede, the rest is in the projects */
+@media (max-width: 39.99rem) {
+  .facts { display: none; }
+  .hero-status { display: inline; }
+}
+
+.facts { margin: 2rem 0 0; border-top: 1px solid var(--line); }
 @media (min-width: 64rem) { .facts { margin: 0; } }
 
 .facts > div {
@@ -151,7 +176,7 @@ h1 {
 .facts dd { margin: 0; font-size: .9375rem; line-height: 1.5; }
 
 /* sections */
-.section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
+.section { padding-block: 2.75rem; border-top: 1px solid var(--line); }
 @media (min-width: 64rem) { .section { padding-block: 5rem; } }
 
 .section-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 2.5rem; }
@@ -174,24 +199,57 @@ h1 {
 
 .state { color: var(--accent); }
 
+.project-tagline { margin: 0 0 .4rem; max-width: 15rem; font-size: 1rem; line-height: 1.4; font-weight: 500; letter-spacing: -.005em; color: var(--ink); }
+
 .project-body ul { margin: 0 0 1.25rem; padding-left: 1.05rem; max-width: 40rem; }
 .project-body li { margin-bottom: .6rem; color: var(--ink-soft); }
 .project-body li:last-child { margin-bottom: 0; }
 
 .project-stack { display: flex; flex-wrap: wrap; column-gap: .5rem; margin: 0 0 1rem; font-family: var(--mono); font-size: .75rem; letter-spacing: .01em; color: var(--muted); }
+
+@media (min-width: 72rem) {
+  .project { grid-template-columns: 13rem minmax(0, 1fr); gap: 2.75rem; }
+  .project-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 23rem;
+    grid-template-areas:
+      "list fig"
+      "dec  fig"
+      "stack stack"
+      "link link";
+    column-gap: 2rem;
+    align-items: start;
+  }
+  .project-body > ul { grid-area: list; }
+  .project-body > .decision { grid-area: dec; margin-bottom: 1.5rem; }
+  .project-body > .diagram-figure {
+    grid-area: fig;
+    align-self: center;
+    margin-bottom: 1.5rem;
+  }
+  .project-body > .project-stack { grid-area: stack; }
+  .project-body > .project-link { grid-area: link; justify-self: start; }
+}
 .decision { margin: 0 0 1.5rem; padding-left: .95rem; border-left: 2px solid var(--accent); }
 .decision-label { margin: 0 0 .3rem; font-family: var(--mono); font-size: .625rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
 .decision-text { margin: 0; max-width: 40rem; font-size: .9375rem; line-height: 1.6; color: var(--ink-soft); }
 
-.diagram-figure { margin: 0 0 1.35rem; }
-.diagram { display: block; width: 100%; max-width: 23rem; height: auto; }
+.diagram-figure {
+  margin: 0 0 1.5rem;
+  max-width: 26rem;
+  padding: 1.1rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+}
+.diagram { display: block; width: 100%; max-width: 23rem; height: auto; margin-inline: auto; }
 .diagram text { font-family: var(--mono); }
-.diagram .g-label { font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; fill: var(--muted); }
-.diagram .g-value { font-family: var(--sans); font-size: 12px; fill: var(--ink); }
-.diagram .g-node { font-size: 12px; font-weight: 600; fill: var(--ink); }
-.diagram .g-sub { font-family: var(--sans); font-size: 10.5px; fill: var(--muted); }
+.diagram .g-label { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; fill: var(--muted); }
+.diagram .g-value { font-family: var(--sans); font-size: 13.5px; fill: var(--ink); }
+.diagram .g-node { font-size: 14px; font-weight: 600; fill: var(--ink); }
+.diagram .g-sub { font-family: var(--sans); font-size: 12.5px; fill: var(--muted); }
 .diagram .g-dot { fill: var(--accent); }
-.diagram line, .diagram path { stroke: var(--line); stroke-width: 1; fill: none; }
+.diagram line, .diagram path { stroke: var(--diagram-line); stroke-width: 1.3; fill: none; }
 .diagram .g-arrow { stroke: var(--muted); }
 
 .project-stack span:not(:last-child)::after { content: "·"; margin-left: .5rem; color: var(--muted); }
